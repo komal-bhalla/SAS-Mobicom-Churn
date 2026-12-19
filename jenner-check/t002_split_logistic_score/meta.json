@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_split_logistic_score",
+  "source_file": "Capstoe.sas",
+  "source_blob_sha": "20853c77b5bb529df67a66da143cd2cb7decd9a9",
+  "source_commit": "d01a7e55049ba83285c768af92811a17408dd002",
+  "notes": "Capstoe.sas lines 154-189 and 194-203: SURVEYSELECT split, three forward-selection LOGISTIC fits, RANK deciles, confusion-matrix FREQ. finaltel2 replaced by a 90-row synthetic stand-in in autoexec.sas; the PROC EXPORT to an Excel path (lines 190-193) is not part of this bundle."
+}

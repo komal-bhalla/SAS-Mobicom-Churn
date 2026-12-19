@@ -1,0 +1,173 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the prepared finaltel2 table: 90 synthetic rows with the model columns the script reads */
+4          data finaltel2;
+5          do i = 1 to 90;
+6            x = mod(i*37, 101) / 100;
+7            y = mod(i*53, 97) / 97;
+8            z = mod(i*29, 89) / 89;
+9            u = mod(i*7919, 1000) / 1000;
+10           AVGMOU = 100 + 800*y;
+11           AVG3MOU = 150 + 700*x;
+12           PLCD_VCE_bkt = 1 + mod(i,4);
+13           drop_blk_bkt = 1 + mod(i*3,3);
+14           iwylis_vce_mean = 12*y;
+15           changmou = -150 + 300*z;
+16           drop_vce_range = 15*z;
+17           drop_vce_mean = 8*x;
+18           areaa_ismount = (mod(i,7)=0);
+19           aslflag = mod(i,2);
+20           Mean_totmrc = 20 + 60*z;
+21           age11 = 20 + mod(i*7, 50);
+22           isasian = (mod(i,11)=0);
+23           ishisp = (mod(i,5)=0);
+24           isafro = (mod(i,13)=0);
+25           hndpr = 30 + 200*y;
+26           Mean_ovrmou = 40*y;
+27           Meanroam = mod(i,4) * 0.7;
+28           hnd_new = mod(i,3)=0;
+29           no_child = mod(i*3,2);
+30           webcap_ind = (mod(i,3)=1);
+31           model = 1 + mod(i,4);
+32           actvsubs = 1 + mod(i,3);
+33           uniqsubs = 1 + mod(i,4);
+34           retcall_ind = (mod(i,3)>0);
+35           rship_age = 1 + mod(i*5,4);
+36           eqp_age = 1 + mod(i*7,4);
+37           totcalls_bkt = 1 + mod(i*11,4);
+38           income_bkt = 1 + mod(i*13,4);
+39           callwait_bkt = 1 + floor(3*y);
+40           roam_ind = (Meanroam > 0);
+41           areaa_iscity = (mod(i,5)=2);
+42           areaa_isrural = (mod(i,9)=3);
+43           mou6avg = 160 + 580*z;
+44           woman_ind = mod(i,2);
+45           car_new = (mod(i,4)=0);
+46           car_reg = (mod(i,3)=2);
+47           car_up = (mod(i,6)=5);
+48           credclas_a = (mod(i,10)>2);
+49           dwell_a = (mod(i,3)=0);
+50           one_model = (model = 1);
+51           ovrevmean = 15*z;
+52           churn = (0.5*x + 0.5*u + 0.15*aslflag + 0.1*(PLCD_VCE_bkt/4) > 0.62);
+53           output;
+54         end;
+55         drop i x y z u;
+56         run;
+
+NOTE: The data set WORK.FINALTEL2 has 90 observations and 43 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         proc surveyselect data = finaltel2
+59         method = srs
+60         out = finalsample1
+61         samprate = 0.5
+62         outall;
+63         run;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64         data training validatefinal;
+65         set finalsample1;
+66         if selected = 0 then output training;
+67         else if selected = 1 then output validatefinal;
+68         run;
+
+NOTE: There were 90 observations read from the data set WORK.FINALSAMPLE1.
+NOTE: The data set WORK.TRAINING has 45 observations and 44 variables.
+NOTE: The data set WORK.VALIDATEFINAL has 45 observations and 44 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+69         proc logistic data = training descending;
+70         model churn = AVGMOU AVG3MOU PLCD_VCE_bkt drop_blk_bkt iwylis_vce_mean changmou drop_vce_range drop_vce_mean
+71         areaa_ismount aslflag Mean_totmrc age11 isasian ishisp isafro hndpr Mean_ovrmou Meanroam hnd_new no_child
+72         webcap_ind model actvsubs uniqsubs retcall_ind rship_age eqp_age totcalls_bkt income_bkt callwait_bkt roam_ind
+73         areaa_iscity areaa_isrural mou6avg woman_ind car_new car_reg car_up credclas_a dwell_a one_model ovrevmean / selection = forward ctable lackfit;
+74         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         proc logistic data = validatefinal descending;
+76         model churn = AVGMOU AVG3MOU plcd_vce_bkt drop_blk_bkt iwylis_vce_mean changmou drop_vce_range DROP_VCE_MEAN
+77         areaa_ismount aslflag Mean_totmrc age11 isasian ishisp isafro hndpr mean_ovrmou Meanroam hnd_new no_child
+78         webcap_ind model actvsubs uniqsubs retcall_ind rship_age eqp_age totcalls_bkt income_bkt callwait_bkt roam_ind
+79         areaa_iscity areaa_isrural mou6avg woman_ind car_new car_reg car_up credclas_a dwell_a one_model ovrevmean / selection = forward ctable lackfit;
+80         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         proc logistic data = finaltel2 descending outmodel = dmm;
+82         model churn = AVGMOU AVG3MOU PLCD_VCE_bkt drop_blk_bkt changmou drop_vce_range DROP_VCE_MEAN
+83         areaa_ismount aslflag Mean_totmrc age11 isasian ishisp isafro hndpr mean_ovrmou Meanroam hnd_new no_child
+84         webcap_ind actvsubs uniqsubs retcall_ind rship_age eqp_age totcalls_bkt one_model ovrevmean / ctable lackfit;
+85         score out = dmp;
+86         run;
+NOTE: The data set WORK.DMP has 90 observations and 47 variables.
+NOTE: The data set WORK.DMM has 289 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+87         proc rank data = dmp out = finaldcee groups = 10 ties = mean;
+88         var p_1;
+89         ranks decile;
+90         run;
+
+NOTE: There were 90 observations read from the data set WORK.DMP.
+NOTE: The data set WORK.FINALDCEE has 90 observations and 48 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91         proc sort data = finaldcee;
+92         by descending p_1;
+93         run;
+NOTE: There were 90 observations read from the data set WORK.FINALDCEE.
+NOTE: The data set WORK.FINALDCEE has 90 observations and 48 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+94         data testacc;
+95         set dmp;
+96         if f_churn = 0 and i_churn = 0 then out = "True Negative";
+97         else if f_churn = 1 and i_churn = 1 then out = "True Positive";
+98         else if f_churn = 0 and i_churn = 1 then out = "False Positive";
+99         else if f_churn = 1 and i_churn = 0 then out = "False Negative";
+100        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      96:4   96:20   97:9   97:25   98:9   98:25   99:9   99:25
+
+NOTE: There were 90 observations read from the data set WORK.DMP.
+NOTE: The data set WORK.TESTACC has 90 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+101        Proc freq;
+102        tables out;
+103        run;
+NOTE: There were 90 observations read from the data set WORK.TESTACC.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

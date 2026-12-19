@@ -1,0 +1,735 @@
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                          Input Data Set         FINALTEL2   
+                                          Random Number Seed     20200102    
+                                          Sampling Rate          0.5         
+                                          Selection Probability  0.5         
+                                          Sampling Weight        2           
+                                          Output Data Set        FINALSAMPLE1
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     2
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAINING   
+                                      Response Variable          churn           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        45
+                                         Number of Observations Used        45
+
+                                                    Response Profile            
+                                            Probability modeled is churn='1'    
+
+                                        Ordered Value  churn     Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      25
+                                                    2  0                      20
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 61.827
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               28.6576        18      0.0527
+
+                                            Step 1. Effect AVG3MOU entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.827                    55.768
+                                  SC                 65.633                    59.381
+                                  -2 Log L           61.827                    51.768
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     10.0590         1      0.0015
+                                   Score                 9.3930         1      0.0022
+                                   Wald                  8.0720         1      0.0045
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               24.3896        17      0.1092
+
+                                            Step 2. Effect Meanroam entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.827                    45.954
+                                  SC                 65.633                    51.374
+                                  -2 Log L           61.827                    39.954
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     21.8727         2      <.0001
+                                   Score                17.7028         2      0.0001
+                                   Wald                 10.8932         2      0.0043
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               17.8966        16      0.3300
+
+                                           Step 3. Effect credclas_a entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.827                    43.011
+                                  SC                 65.633                    50.238
+                                  -2 Log L           61.827                    35.011
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     26.8153         3      <.0001
+                                   Score                20.7937         3      0.0001
+                                   Wald                 12.2232         3      0.0067
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               16.3872        15      0.3568
+
+                                           Step 4. Effect webcap_ind entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.827                    37.423
+                                  SC                 65.633                    46.457
+                                  -2 Log L           61.827                    27.423
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     34.4033         4      <.0001
+                                   Score                23.1190         4      0.0001
+                                   Wald                  8.8493         4      0.0650
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               14.9655        14      0.3805
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                             Summary of Forward Selection                      
+
+                                    Effect
+                            Step  Entered           DF  Number In  Score Chi-Square  Pr > ChiSq
+                        --------  ----------  --------  ---------  ----------------  ----------
+                               1  AVG3MOU            1          1            9.3930      0.0022
+                               2  Meanroam           1          2           10.2207      0.0014
+                               3  credclas_a         1          3            4.8059      0.0284
+                               4  webcap_ind         1          4            6.7194      0.0095
+
+                                                   Variables Selected
+
+                                                   Variable  
+                                                   ----------
+                                                   AVG3MOU   
+                                                   Meanroam  
+                                                   credclas_a
+                                                   webcap_ind
+
+                                       Analysis of Maximum Likelihood Estimates                  
+
+                      Parameter         DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                      ----------  --------  --------  --------------  ---------------  ----------
+                      Intercept          1  -10.2412          3.6473           7.8841      0.0050
+                      AVG3MOU            1    0.0136         0.00486           7.8454      0.0051
+                      Meanroam           1    2.1341          0.9094           5.5069      0.0189
+                      webcap_ind         1   -3.3071          1.5027           4.8433      0.0278
+                      credclas_a         1    3.5501          1.5978           4.9364      0.0263
+
+                                                  Odds Ratio Estimates                 
+
+                                                             95% Wald Confidence Limits
+                                 Effect      Point Estimate                            
+                                 ----------  --------------  ------------  ------------
+                                 AVG3MOU              1.014         1.004         1.023
+                                 Meanroam             8.449         1.421        50.223
+                                 webcap_ind           0.037         0.002         0.696
+                                 credclas_a          34.816         1.519       797.762
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      93.2  Somers' D     0.864
+                             Percent Discordant       6.8  Gamma         0.864
+                             Percent Tied             0.0  Tau-a         0.436
+                             Pairs                    500  c             0.932
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       churn = 1           churn = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         5         0      0.01         5      4.99
+                                      2         5         0      0.11         5      4.89
+                                      3         5         1      0.89         4      4.11
+                                      4         5         3      2.33         2      2.67
+                                      5         5         3      3.15         2      1.85
+                                      6         5         3      3.90         2      1.10
+                                      7         5         5      4.72         0      0.28
+                                      8         5         5      4.92         0      0.08
+                                      9         5         5      4.97         0      0.03
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            1.8806         7      0.9662
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.000        25           0       20            0       55.6        100.0          0.0       55.6          .
+0.020        25           8       12            0       73.3        100.0         40.0       67.6      100.0
+0.040        25           9       11            0       75.6        100.0         45.0       69.4      100.0
+0.060        25           9       11            0       75.6        100.0         45.0       69.4      100.0
+0.080        25          10       10            0       77.8        100.0         50.0       71.4      100.0
+0.100        25          10       10            0       77.8        100.0         50.0       71.4      100.0
+0.120        24          11        9            1       77.8         96.0         55.0       72.7       91.7
+0.140        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.160        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.180        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.200        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.220        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.240        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.260        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.280        24          12        8            1       80.0         96.0         60.0       75.0       92.3
+0.300        23          14        6            2       82.2         92.0         70.0       79.3       87.5
+0.320        23          14        6            2       82.2         92.0         70.0       79.3       87.5
+0.340        22          14        6            3       80.0         88.0         70.0       78.6       82.4
+0.360        22          14        6            3       80.0         88.0         70.0       78.6       82.4
+0.380        22          14        6            3       80.0         88.0         70.0       78.6       82.4
+0.400        21          14        6            4       77.8         84.0         70.0       77.8       77.8
+0.420        21          14        6            4       77.8         84.0         70.0       77.8       77.8
+0.440        21          14        6            4       77.8         84.0         70.0       77.8       77.8
+0.460        20          15        5            5       77.8         80.0         75.0       80.0       75.0
+0.480        20          15        5            5       77.8         80.0         75.0       80.0       75.0
+0.500        20          15        5            5       77.8         80.0         75.0       80.0       75.0
+0.520        20          15        5            5       77.8         80.0         75.0       80.0       75.0
+0.540        19          15        5            6       75.6         76.0         75.0       79.2       71.4
+0.560        19          15        5            6       75.6         76.0         75.0       79.2       71.4
+0.580        19          15        5            6       75.6         76.0         75.0       79.2       71.4
+0.600        18          15        5            7       73.3         72.0         75.0       78.3       68.2
+0.620        18          16        4            7       75.6         72.0         80.0       81.8       69.6
+0.640        18          16        4            7       75.6         72.0         80.0       81.8       69.6
+0.660        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.680        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.700        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.720        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.740        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.760        16          16        4            9       71.1         64.0         80.0       80.0       64.0
+0.780        16          18        2            9       75.6         64.0         90.0       88.9       66.7
+0.800        16          18        2            9       75.6         64.0         90.0       88.9       66.7
+0.820        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.840        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.860        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.880        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.900        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.920        15          18        2           10       73.3         60.0         90.0       88.2       64.3
+0.940        12          18        2           13       66.7         48.0         90.0       85.7       58.1
+0.960        10          20        0           15       66.7         40.0        100.0      100.0       57.1
+0.980         9          20        0           16       64.4         36.0        100.0      100.0       55.6
+1.000         0          20        0           25       44.4          0.0        100.0          .       44.4
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                     Data Set                   WORK.VALIDATEFINAL
+                                     Response Variable          churn             
+                                     Number of Response Levels  2                 
+                                     Model                      binary logit      
+                                     Optimization Technique     Fisher's scoring  
+
+                                         Number of Observations Read        45
+                                         Number of Observations Used        45
+
+                                                    Response Profile            
+                                            Probability modeled is churn='1'    
+
+                                        Ordered Value  churn     Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      23
+                                                    2  0                      22
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 62.361
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               31.2744        18      0.0268
+
+                                            Step 1. Effect AVG3MOU entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                64.361                    49.805
+                                  SC                 66.168                    53.418
+                                  -2 Log L           62.361                    45.805
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     16.5560         1      <.0001
+                                   Score                14.7208         1      0.0001
+                                   Wald                 11.3048         1      0.0008
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               26.0215        17      0.0741
+
+                                            Step 2. Effect eqp_age entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                64.361                    44.949
+                                  SC                 66.168                    50.369
+                                  -2 Log L           62.361                    38.949
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     23.4117         2      <.0001
+                                   Score                18.8796         2      <.0001
+                                   Wald                 11.6145         2      0.0030
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               19.7924        16      0.2297
+
+                                          Step 3. Effect retcall_ind entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                64.361                    40.120
+                                  SC                 66.168                    47.347
+                                  -2 Log L           62.361                    32.120
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     30.2411         3      <.0001
+                                   Score                22.3460         3      <.0001
+                                   Wald                 11.1935         3      0.0107
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               13.4646        15      0.5665
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                              Summary of Forward Selection                      
+
+                                    Effect
+                            Step  Entered            DF  Number In  Score Chi-Square  Pr > ChiSq
+                        --------  -----------  --------  ---------  ----------------  ----------
+                               1  AVG3MOU             1          1           14.7208      0.0001
+                               2  eqp_age             1          2            6.3225      0.0119
+                               3  retcall_ind         1          3            6.0181      0.0142
+
+                                                   Variables Selected
+
+                                                   Variable   
+                                                   -----------
+                                                   AVG3MOU    
+                                                   eqp_age    
+                                                   retcall_ind
+
+                                        Analysis of Maximum Likelihood Estimates                  
+
+                      Parameter          DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                      -----------  --------  --------  --------------  ---------------  ----------
+                      Intercept           1  -11.5149          3.4427          11.1871      0.0008
+                      AVG3MOU             1    0.0129         0.00396          10.6427      0.0011
+                      retcall_ind         1    2.7652          1.2452           4.9312      0.0264
+                      eqp_age             1    1.3154          0.5141           6.5476      0.0105
+
+                                                 Odds Ratio Estimates                  
+
+                                                             95% Wald Confidence Limits
+                                Effect       Point Estimate                            
+                                -----------  --------------  ------------  ------------
+                                AVG3MOU               1.013         1.005         1.021
+                                retcall_ind          15.883         1.383       182.333
+                                eqp_age               3.726         1.360        10.205
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      93.5  Somers' D     0.870
+                             Percent Discordant       6.5  Gamma         0.870
+                             Percent Tied             0.0  Tau-a         0.444
+                             Pairs                    506  c             0.935
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       churn = 1           churn = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         5         0      0.16         5      4.84
+                                      2         5         0      0.47         5      4.53
+                                      3         5         1      0.86         4      4.14
+                                      4         5         1      1.35         4      3.65
+                                      5         5         3      2.31         2      2.69
+                                      6         5         5      3.52         0      1.48
+                                      7         5         3      4.48         2      0.52
+                                      8         5         5      4.88         0      0.12
+                                      9         5         5      4.98         0      0.02
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            8.0945         7      0.3243
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.000        23           0       22            0       51.1        100.0          0.0       51.1          .
+0.020        23           2       20            0       55.6        100.0          9.1       53.5      100.0
+0.040        23           3       19            0       57.8        100.0         13.6       54.8      100.0
+0.060        23           5       17            0       62.2        100.0         22.7       57.5      100.0
+0.080        23           6       16            0       64.4        100.0         27.3       59.0      100.0
+0.100        23           8       14            0       68.9        100.0         36.4       62.2      100.0
+0.120        22           8       14            1       66.7         95.7         36.4       61.1       88.9
+0.140        22           9       13            1       68.9         95.7         40.9       62.9       90.0
+0.160        22          10       12            1       71.1         95.7         45.5       64.7       90.9
+0.180        22          12       10            1       75.6         95.7         54.5       68.8       92.3
+0.200        22          12       10            1       75.6         95.7         54.5       68.8       92.3
+0.220        22          13        9            1       77.8         95.7         59.1       71.0       92.9
+0.240        21          14        8            2       77.8         91.3         63.6       72.4       87.5
+0.260        21          15        7            2       80.0         91.3         68.2       75.0       88.2
+0.280        21          15        7            2       80.0         91.3         68.2       75.0       88.2
+0.300        21          16        6            2       82.2         91.3         72.7       77.8       88.9
+0.320        21          16        6            2       82.2         91.3         72.7       77.8       88.9
+0.340        21          16        6            2       82.2         91.3         72.7       77.8       88.9
+0.360        21          17        5            2       84.4         91.3         77.3       80.8       89.5
+0.380        19          17        5            4       80.0         82.6         77.3       79.2       81.0
+0.400        19          18        4            4       82.2         82.6         81.8       82.6       81.8
+0.420        19          19        3            4       84.4         82.6         86.4       86.4       82.6
+0.440        19          19        3            4       84.4         82.6         86.4       86.4       82.6
+0.460        19          19        3            4       84.4         82.6         86.4       86.4       82.6
+0.480        18          20        2            5       84.4         78.3         90.9       90.0       80.0
+0.500        18          20        2            5       84.4         78.3         90.9       90.0       80.0
+0.520        18          20        2            5       84.4         78.3         90.9       90.0       80.0
+0.540        17          20        2            6       82.2         73.9         90.9       89.5       76.9
+0.560        17          20        2            6       82.2         73.9         90.9       89.5       76.9
+0.580        16          20        2            7       80.0         69.6         90.9       88.9       74.1
+0.600        16          20        2            7       80.0         69.6         90.9       88.9       74.1
+0.620        16          20        2            7       80.0         69.6         90.9       88.9       74.1
+0.640        16          20        2            7       80.0         69.6         90.9       88.9       74.1
+0.660        15          20        2            8       77.8         65.2         90.9       88.2       71.4
+0.680        15          20        2            8       77.8         65.2         90.9       88.2       71.4
+0.700        14          20        2            9       75.6         60.9         90.9       87.5       69.0
+0.720        14          20        2            9       75.6         60.9         90.9       87.5       69.0
+0.740        14          20        2            9       75.6         60.9         90.9       87.5       69.0
+0.760        14          20        2            9       75.6         60.9         90.9       87.5       69.0
+0.780        14          20        2            9       75.6         60.9         90.9       87.5       69.0
+0.800        13          20        2           10       73.3         56.5         90.9       86.7       66.7
+0.820        13          20        2           10       73.3         56.5         90.9       86.7       66.7
+0.840        12          20        2           11       71.1         52.2         90.9       85.7       64.5
+0.860        12          20        2           11       71.1         52.2         90.9       85.7       64.5
+0.880        11          20        2           12       68.9         47.8         90.9       84.6       62.5
+0.900        11          20        2           12       68.9         47.8         90.9       84.6       62.5
+0.920        11          21        1           12       71.1         47.8         95.5       91.7       63.6
+0.940        10          21        1           13       68.9         43.5         95.5       90.9       61.8
+0.960        10          21        1           13       68.9         43.5         95.5       90.9       61.8
+0.980         6          21        1           17       60.0         26.1         95.5       85.7       55.3
+1.000         0          22        0           23       48.9          0.0        100.0          .       48.9
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     4
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.FINALTEL2  
+                                      Response Variable          churn           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                    Response Profile            
+                                            Probability modeled is churn='1'    
+
+                                        Ordered Value  churn     Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      48
+                                                    2  0                      42
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               126.366                   102.319
+                                  SC                128.866                   137.317
+                                  -2 Log L          124.366                    74.319
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     50.0467        13      <.0001
+                                   Score                39.8319        13      0.0001
+                                   Wald                 23.8929        13      0.0321
+
+                                       Analysis of Maximum Likelihood Estimates                    
+
+                    Parameter             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                    --------------  --------  --------  --------------  ---------------  ----------
+                    Intercept              1   -6.8608          2.3684           8.3914      0.0038
+                    AVGMOU                 1  5.668E-4         0.00151           0.1416      0.7067
+                    AVG3MOU                1   0.00843         0.00202          17.5023      <.0001
+                    PLCD_VCE_bkt           1    0.4414          0.2956           2.2306      0.1353
+                    drop_blk_bkt           0         0               .                .           .
+                    changmou               1  -7.75E-4         0.00391           0.0393      0.8428
+                    drop_vce_range         0         0               .                .           .
+                    drop_vce_mean          0         0               .                .           .
+                    areaa_ismount          1    0.1285          1.0207           0.0159      0.8998
+                    aslflag                1    1.8174          0.7851           5.3584      0.0206
+                    Mean_totmrc            0         0               .                .           .
+                    age11                  1  -3.41E-4          0.0273           0.0002      0.9900
+                    isasian                1   -0.1980          1.4482           0.0187      0.8912
+                    ishisp                 1    0.3670          0.7479           0.2408      0.6236
+                    isafro                 1    3.1557          2.0460           2.3790      0.1230
+                    hndpr                  0         0               .                .           .
+                    Mean_ovrmou            0         0               .                .           .
+                    Meanroam               0         0               .                .           .
+                    hnd_new                1   -0.2344          0.8601           0.0743      0.7852
+                    no_child               0         0               .                .           .
+                    webcap_ind             1   -0.3581          0.7608           0.2215      0.6379
+                    actvsubs               0         0               .                .           .
+                    uniqsubs               0         0               .                .           .
+                    retcall_ind            0         0               .                .           .
+                    rship_age              0         0               .                .           .
+                    eqp_age                1    0.2070          0.2943           0.4949      0.4817
+                    totcalls_bkt           0         0               .                .           .
+                    one_model              0         0               .                .           .
+                    ovrevmean              0         0               .                .           .
+
+                                                  Odds Ratio Estimates                   
+
+                                                               95% Wald Confidence Limits
+                               Effect          Point Estimate                            
+                               --------------  --------------  ------------  ------------
+                               AVGMOU                   1.001         0.998         1.004
+                               AVG3MOU                  1.008         1.004         1.012
+                               PLCD_VCE_bkt             1.555         0.871         2.775
+                               drop_blk_bkt             1.000         1.000         1.000
+                               changmou                 0.999         0.992         1.007
+                               drop_vce_range           1.000         1.000         1.000
+                               drop_vce_mean            1.000         1.000         1.000
+                               areaa_ismount            1.137         0.154         8.408
+                               aslflag                  6.156         1.321        28.679
+                               Mean_totmrc              1.000         1.000         1.000
+                               age11                    1.000         0.948         1.055
+                               isasian                  0.820         0.048        14.019
+                               ishisp                   1.443         0.333         6.252
+                               isafro                  23.470         0.426      >999.999
+                               hndpr                    1.000         1.000         1.000
+                               Mean_ovrmou              1.000         1.000         1.000
+                               Meanroam                 1.000         1.000         1.000
+                               hnd_new                  0.791         0.147         4.269
+                               no_child                 1.000         1.000         1.000
+                               webcap_ind               0.699         0.157         3.105
+                               actvsubs                 1.000         1.000         1.000
+                               uniqsubs                 1.000         1.000         1.000
+                               retcall_ind              1.000         1.000         1.000
+                               rship_age                1.000         1.000         1.000
+                               eqp_age                  1.230         0.691         2.190
+                               totcalls_bkt             1.000         1.000         1.000
+                               one_model                1.000         1.000         1.000
+                               ovrevmean                1.000         1.000         1.000
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      88.7  Somers' D     0.775
+                             Percent Discordant      11.3  Gamma         0.775
+                             Percent Tied             0.0  Tau-a         0.390
+                             Pairs                   2016  c             0.887
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                       churn = 1           churn = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1         9         0      0.32         9      8.68
+                                      2         9         1      0.80         8      8.20
+                                      3         9         1      1.86         8      7.14
+                                      4         9         6      2.90         3      6.10
+                                      5         9         2      4.23         7      4.77
+                                      6         9         7      5.77         2      3.23
+                                      7         9         5      6.92         4      2.08
+                                      8         9         9      7.91         0      1.09
+                                      9         9         8      8.45         1      0.55
+                                     10         9         9      8.84         0      0.16
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                           12.8462         8      0.1173
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.000        48           0       42            0       53.3        100.0          0.0       53.3          .
+0.020        48           2       40            0       55.6        100.0          4.8       54.5      100.0
+0.040        46           6       36            2       57.8         95.8         14.3       56.1       75.0
+0.060        46           7       35            2       58.9         95.8         16.7       56.8       77.8
+0.080        44          11       31            4       61.1         91.7         26.2       58.7       73.3
+0.100        44          13       29            4       63.3         91.7         31.0       60.3       76.5
+0.120        44          15       27            4       65.6         91.7         35.7       62.0       78.9
+0.140        43          16       26            5       65.6         89.6         38.1       62.3       76.2
+0.160        43          17       25            5       66.7         89.6         40.5       63.2       77.3
+0.180        43          18       24            5       67.8         89.6         42.9       64.2       78.3
+0.200        41          19       23            7       66.7         85.4         45.2       64.1       73.1
+0.220        41          19       23            7       66.7         85.4         45.2       64.1       73.1
+0.240        41          20       22            7       67.8         85.4         47.6       65.1       74.1
+0.260        40          21       21            8       67.8         83.3         50.0       65.6       72.4
+0.280        40          21       21            8       67.8         83.3         50.0       65.6       72.4
+0.300        40          21       21            8       67.8         83.3         50.0       65.6       72.4
+0.320        40          21       21            8       67.8         83.3         50.0       65.6       72.4
+0.340        40          22       20            8       68.9         83.3         52.4       66.7       73.3
+0.360        39          24       18            9       70.0         81.3         57.1       68.4       72.7
+0.380        38          24       18           10       68.9         79.2         57.1       67.9       70.6
+0.400        38          25       17           10       70.0         79.2         59.5       69.1       71.4
+0.420        37          25       17           11       68.9         77.1         59.5       68.5       69.4
+0.440        37          25       17           11       68.9         77.1         59.5       68.5       69.4
+0.460        37          26       16           11       70.0         77.1         61.9       69.8       70.3
+0.480        36          27       15           12       70.0         75.0         64.3       70.6       69.2
+0.500        36          28       14           12       71.1         75.0         66.7       72.0       70.0
+0.520        36          29       13           12       72.2         75.0         69.0       73.5       70.7
+0.540        36          31       11           12       74.4         75.0         73.8       76.6       72.1
+0.560        36          31       11           12       74.4         75.0         73.8       76.6       72.1
+0.580        35          31       11           13       73.3         72.9         73.8       76.1       70.5
+0.600        34          32       10           14       73.3         70.8         76.2       77.3       69.6
+0.620        32          33        9           16       72.2         66.7         78.6       78.0       67.3
+0.640        32          33        9           16       72.2         66.7         78.6       78.0       67.3
+0.660        32          33        9           16       72.2         66.7         78.6       78.0       67.3
+0.680        30          34        8           18       71.1         62.5         81.0       78.9       65.4
+0.700        28          34        8           20       68.9         58.3         81.0       77.8       63.0
+0.720        28          35        7           20       70.0         58.3         83.3       80.0       63.6
+0.740        27          35        7           21       68.9         56.3         83.3       79.4       62.5
+0.760        27          35        7           21       68.9         56.3         83.3       79.4       62.5
+0.780        26          35        7           22       67.8         54.2         83.3       78.8       61.4
+0.800        25          36        6           23       67.8         52.1         85.7       80.6       61.0
+0.820        25          36        6           23       67.8         52.1         85.7       80.6       61.0
+0.840        25          36        6           23       67.8         52.1         85.7       80.6       61.0
+0.860        22          36        6           26       64.4         45.8         85.7       78.6       58.1
+0.880        19          39        3           29       64.4         39.6         92.9       86.4       57.4
+0.900        17          39        3           31       62.2         35.4         92.9       85.0       55.7
+0.920        15          40        2           33       61.1         31.3         95.2       88.2       54.8
+0.940        12          41        1           36       58.9         25.0         97.6       92.3       53.2
+0.960         9          41        1           39       55.6         18.8         97.6       90.0       51.3
+0.980         3          42        0           45       50.0          6.3        100.0      100.0       48.3
+1.000         0          42        0           48       46.7          0.0        100.0          .       46.7
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           out              Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           False Negativ          10       11.11            10        11.11
+                           False Positiv           9       10.00            19        21.11
+                           True Negative          33       36.67            52        57.78
+                           True Positive          38       42.22            90       100.00

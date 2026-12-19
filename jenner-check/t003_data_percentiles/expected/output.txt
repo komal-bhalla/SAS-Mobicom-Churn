@@ -1,0 +1,114 @@
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  opk_dat_mean
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level           Quantile
+
+                                                100% Max       19.175258
+                                                99%            19.175258
+                                                95%            18.659794
+                                                90%            17.216495
+                                                75% Q3         14.742268
+                                                50% Median      9.793814
+                                                25% Q1          4.432990
+                                                10%             1.958763
+                                                5%              0.721649
+                                                1%              0.206186
+                                                0% Min          0.206186
+
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  blck_dat_MEAN
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level           Quantile
+
+                                                100% Max       1.9775281
+                                                99%            1.9775281
+                                                95%            1.9213483
+                                                90%            1.8539326
+                                                75% Q3         1.5280899
+                                                50% Median     1.0898876
+                                                25% Q1         0.5505618
+                                                10%            0.2696629
+                                                5%             0.1348315
+                                                1%             0.0224719
+                                                0% Min         0.0224719
+
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                 Variable:  datovr_mean
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level           Quantile
+
+                                                100% Max       2.9662921
+                                                99%            2.9662921
+                                                95%            2.8820225
+                                                90%            2.7808989
+                                                75% Q3         2.2921348
+                                                50% Median     1.6348315
+                                                25% Q1         0.8258427
+                                                10%            0.4044944
+                                                5%             0.2022472
+                                                1%             0.0337079
+                                                0% Min         0.0337079
+
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  datovr_Range
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         9.000
+                                                 99%              9.000
+                                                 95%              8.685
+                                                 90%              8.235
+                                                 75% Q3           6.885
+                                                 50% Median       4.590
+                                                 25% Q1           2.295
+                                                 10%              0.990
+                                                 5%               0.495
+                                                 1%               0.180
+                                                 0% Min           0.180
+
+
+                                                   The Jenner System             14:51 Saturday, December 19, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  drop_dat_mean
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         3.000
+                                                 99%              3.000
+                                                 95%              2.895
+                                                 90%              2.745
+                                                 75% Q3           2.295
+                                                 50% Median       1.530
+                                                 25% Q1           0.765
+                                                 10%              0.330
+                                                 5%               0.165
+                                                 1%               0.060
+                                                 0% Min           0.060
+

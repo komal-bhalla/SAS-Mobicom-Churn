@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prep_summary",
+  "source_file": "Capstoe.sas",
+  "source_blob_sha": "20853c77b5bb529df67a66da143cd2cb7decd9a9",
+  "source_commit": "d01a7e55049ba83285c768af92811a17408dd002",
+  "notes": "Capstoe.sas lines 3-69: numeric feature conversions, CONTENTS/MEANS/FREQ, class means by CRCLSCOD and the merge back. PROC IMPORT of telecomfinal.csv (Z: path) replaced by a 60-row synthetic stand-in table in autoexec.sas; the statements themselves are unchanged."
+}
