@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_data_percentiles",
+  "source_file": "Capstoe.sas",
+  "source_blob_sha": "20853c77b5bb529df67a66da143cd2cb7decd9a9",
+  "source_commit": "d01a7e55049ba83285c768af92811a17408dd002",
+  "notes": "Capstoe.sas lines 204-211: PROC UNIVARIATE quantiles and percentile output for the data-usage columns. finaltel1 replaced by a 60-row synthetic stand-in with the five columns read, in autoexec.sas."
+}

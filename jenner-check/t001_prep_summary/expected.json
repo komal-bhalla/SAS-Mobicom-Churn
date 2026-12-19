@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T14:51:28.776333Z",
+  "_captured_run_id": "r_869bfd81c8194ea4a3716076200d57f5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "WORK.FINALTEL2 has 60 observations",
+    "PROCEDURE FREQ used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
